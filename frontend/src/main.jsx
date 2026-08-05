@@ -98,7 +98,7 @@ function App() {
       <header className="hero">
         <div>
           <p className="eyebrow">Docker Practice Lab</p>
-          <h1>Incident Command Center</h1>
+          <h1>Incident Management Command Center</h1>
           <p>React frontend · Express API · PostgreSQL database</p>
         </div>
         <div className="summary-card">
