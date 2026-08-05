@@ -67,6 +67,24 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
+      - name: Ensure deploy directory exists on EC2
+        uses: appleboy/ssh-action@v1.1.0
+        with:
+          host: ${{ env.EC2_HOST }}
+          username: ${{ env.EC2_USER }}
+          key: ${{ secrets.EC2_SSH_KEY }}
+          script: |
+            mkdir -p ~/incident-app
+
+      - name: Copy docker-compose.yml to EC2
+        uses: appleboy/scp-action@v0.1.7
+        with:
+          host: ${{ env.EC2_HOST }}
+          username: ${{ env.EC2_USER }}
+          key: ${{ secrets.EC2_SSH_KEY }}
+          source: "docker-compose.yml"
+          target: "~/incident-app/"
+
       - name: Deploy on AWS EC2 via SSH
         uses: appleboy/ssh-action@v1.1.0
         with:
@@ -76,7 +94,6 @@ jobs:
           script: |
             set -euo pipefail
 
-            mkdir -p ~/incident-app
             cd ~/incident-app
 
             cat > .env <<EOF
