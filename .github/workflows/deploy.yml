@@ -67,6 +67,9 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        
       - name: Ensure deploy directory exists on EC2
         uses: appleboy/ssh-action@v1.1.0
         with:
